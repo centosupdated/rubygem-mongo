@@ -1,7 +1,11 @@
 %global gem_name mongo
 # mongodb is not stable on rawhide and crashes during test
 # renable test once mongodb is stable again
+%if %{?_arch} == "arm"
+%global enable_tests 0
+%else
 %global enable_tests 1
+%endif
 
 Name: rubygem-%{gem_name}
 Version: 2.5.1
